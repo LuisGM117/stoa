@@ -1,6 +1,6 @@
 # STOA — Manual técnico del arte de vivir
 
-**🌐 Ver en vivo: [stoa.luisgm7-ai.workers.dev](https://stoa.luisgm7-ai.workers.dev)**
+**🌐 Ver en vivo: [stoa101.pages.dev](https://stoa101.pages.dev)**
 
 > *«Primero dite quién quieres ser; después, haz lo que tengas que hacer.»*
 > — Epicteto, *Discursos* III.23.1
@@ -191,7 +191,7 @@ Después abre <http://localhost:8000> (o la URL que indique `serve`).
 
 ### Publicación
 
-El sitio está publicado en **Cloudflare** (plan gratuito), conectado a este repositorio: **cada `git push` a `main` lo vuelve a desplegar solo**, sin build. Cloudflare sirve las páginas con URLs limpias (`/pasaje` en lugar de `/pasaje.html`).
+El sitio está publicado en **[Cloudflare Pages](https://stoa101.pages.dev)** (plan gratuito), conectado a este repositorio: **cada `git push` a `main` lo vuelve a desplegar solo**, sin build. Cloudflare sirve las páginas con URLs limpias (`/pasaje` en lugar de `/pasaje.html`).
 
 Al ser estático, también funcionaría en cualquier otro hosting (GitHub Pages, Netlify, Vercel…) subiendo la carpeta tal cual.
 
