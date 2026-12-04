@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STOA — Manual técnico del arte de vivir</title>
+  <meta name="description" content="Aprende estoicismo: un pasaje diario, los filósofos más influyentes, las cuatro virtudes y lecturas básicas, en un plano técnico vivo.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('stoa-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f1ec'/%3E%3Cpath d='M7 8h18M8 10.5h16M10 10.5v12M13.3 10.5v12M16.6 10.5v12M20 10.5v12M8 22.5h16M6 25h20' stroke='%23111' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/drawing.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="STOA, portada">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle class="brand-ring" cx="13" cy="13" r="12.5" stroke-dasharray="2 2.6"/><path d="M6.5 7.5h13M7.5 9.5h11M9.5 9.5v8.5M12 9.5v8.5M14 9.5v8.5M16.5 9.5v8.5M7.5 18h11M6 20h14"/></svg>
+      STOA
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Láminas">
+      <a href="bienvenida.html"><span class="n">00</span><span class="t">Bienvenida</span></a>
+      <a href="pasaje.html"><span class="n">01</span><span class="t">Pasaje diario</span></a>
+      <a href="filosofos.html"><span class="n">02</span><span class="t">Filósofos</span></a>
+      <a href="valores.html"><span class="n">03</span><span class="t">Virtudes</span></a>
+      <a href="lecturas.html"><span class="n">04</span><span class="t">Lecturas</span></a>
+    </nav>
+    <div class="nav-tools">
+      <span class="coords" data-coords aria-hidden="true">ATENAS</span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro" data-cursor="◐ TEMA">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Portada ===== -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <span class="label" data-type>Portada — Introducción al estoicismo</span>
+        <h1 class="display hero-title" id="hero-title" aria-label="Stoa" data-reveal="fade"><span class="ch" aria-hidden="true">S</span><span class="ch" aria-hidden="true">T</span><span class="ch" aria-hidden="true">O</span><span class="ch" aria-hidden="true">A</span></h1>
+        <p class="hero-sub" data-reveal style="--d:.35s"><em>Manual técnico</em> del arte de vivir</p>
+        <p class="lead" data-reveal style="--d:.5s">Una escuela nacida en Atenas hacia el 300&nbsp;a.&nbsp;C., bajo un pórtico pintado. Veintitrés siglos después, sus ideas siguen funcionando como instrumentos de precisión: para pensar con claridad, actuar con justicia y vivir con serenidad.</p>
+        <div class="btn-row" data-reveal style="--d:.65s">
+          <a class="btn" href="bienvenida.html" data-magnetic>Empieza aquí <span class="arrow">→</span></a>
+          <a class="btn ghost" href="pasaje.html" data-magnetic>Pasaje de hoy</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <svg id="armillary" class="ink-svg" viewBox="-300 -330 600 690" role="img" aria-label="Esfera armilar dibujada como plano técnico, girando lentamente. Se puede arrastrar para hacerla girar."></svg>
+        <figcaption class="label">Fig. 01 — Esfera armilar · el cosmos ordenado por el lógos · arrastra para girar</figcaption>
+      </figure>
+      <div class="hero-foot">
+        <span class="scroll-line" aria-hidden="true"></span>
+        <span class="label">Desplázate para desplegar el plano</span>
+        <span class="label">37°58′ N · 23°43′ E — Stoa Poikile, Atenas</span>
+      </div>
+    </section>
+
+    <!-- ===== Marquesina ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee">
+        <span>ΣΟΦΙΑ <em>sabiduría</em></span><span>ΔΙΚΑΙΟΣΥΝΗ <em>justicia</em></span><span>ΑΝΔΡΕΙΑ <em>coraje</em></span><span>ΣΩΦΡΟΣΥΝΗ <em>templanza</em></span>
+      </div>
+    </div>
+
+    <!-- ===== Pasaje de hoy ===== -->
+    <section class="section wrap" id="hoy">
+      <header class="sec-head">
+        <span class="label" data-type>Fig. 02 — Pasaje del día</span>
+        <h2 data-reveal>Hoy</h2>
+        <span class="rule" data-reveal="rule"></span>
+      </header>
+      <article class="today-card card dim" data-reveal>
+        <div class="today-meta">
+          <span class="label" id="today-date">—</span>
+          <span class="label" id="today-num">—</span>
+        </div>
+        <blockquote class="today-quote" id="today-quote">Lo que se interpone en el camino se convierte en el camino.</blockquote>
+        <p class="today-cite" id="today-cite">Marco Aurelio, <b>Meditaciones</b> V.20</p>
+        <a class="btn sm" href="pasaje.html" data-magnetic>Leer y practicar <span class="arrow">→</span></a>
+      </article>
+    </section>
+
+    <!-- ===== Índice de láminas ===== -->
+    <section class="section wrap" id="indice">
+      <header class="sec-head">
+        <span class="label" data-type>Fig. 03 — Índice de láminas</span>
+        <h2 data-reveal>Cuatro láminas</h2>
+        <span class="rule" data-reveal="rule"></span>
+        <p data-reveal>Cada sección es una lámina del plano: un aspecto del estoicismo dibujado con precisión, para leerlo, explorarlo y llevarlo a la práctica. Si es tu primera visita, empieza por la <a class="inline-link" href="bienvenida.html">Lámina 00 · Bienvenida</a>.</p>
+      </header>
+      <div class="grid-4" data-stagger=".12">
+        <a class="index-card card dim" href="pasaje.html" data-reveal data-cursor="→ LÁMINA 01">
+          <span class="label">Lámina 01</span>
+          <svg class="ink-svg idx-icon" viewBox="0 0 120 128" data-draw aria-hidden="true">
+            <g data-layer="c"><line class="s s-faint" x1="4" y1="72" x2="116" y2="72"/><line class="s s-faint" x1="60" y1="14" x2="60" y2="100"/></g>
+            <g data-layer="o">
+              <ellipse class="s" cx="60" cy="72" rx="46" ry="15"/>
+              <path class="s" d="M14 72v7a46 15 0 0 0 92 0v-7"/>
+              <path class="s s-thin" d="M60 72L24 67M60 72L31 62.5M60 72L44 59.5M60 72L60 58M60 72L76 59.5M60 72L89 62.5M60 72L96 67"/>
+              <path class="s s-2 swing-on-hover f-hatch" d="M60 72L60 28L84 70Z"/>
+            </g>
+            <g data-layer="h">
+              <path class="f-hatch" d="M14 72v7a46 15 0 0 0 92 0v-7a46 15 0 0 1-92 0z"/>
+              <path class="s s-mid" d="M60 72L34 80" stroke-width="2"/>
+            </g>
+            <g data-layer="x"><line class="s s-mid" x1="14" y1="112" x2="106" y2="112" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text class="t t-mid" x="60" y="124" text-anchor="middle">365 DÍAS</text></g>
+          </svg>
+          <h3>Pasaje diario</h3>
+          <p>Un texto estoico para cada día del año, con su fuente y un ejercicio para practicarlo.</p>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="index-card card dim" href="filosofos.html" data-reveal data-cursor="→ LÁMINA 02">
+          <span class="label">Lámina 02</span>
+          <svg class="ink-svg idx-icon" viewBox="0 0 120 128" data-draw aria-hidden="true">
+            <g data-layer="c"><circle class="s s-faint dash" cx="60" cy="58" r="52"/></g>
+            <g data-layer="o">
+              <g class="spin-on-hover"><circle class="s s-2" cx="60" cy="58" r="44"/><circle class="s dash" cx="60" cy="58" r="40"/></g>
+              <circle class="s" cx="60" cy="58" r="32"/>
+              <text class="t t-serif" x="60" y="74" text-anchor="middle" style="font-size:46px;letter-spacing:0;fill:url(#hatch-cross);stroke:var(--c-ink);stroke-width:.7">Φ</text>
+            </g>
+            <g data-layer="h"><path class="f-hatch-dense" d="M60 26a32 32 0 0 1 0 64a26 32 0 0 0 0-64z"/></g>
+            <g data-layer="x"><line class="s s-mid" x1="16" y1="112" x2="104" y2="112" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text class="t t-mid" x="60" y="124" text-anchor="middle">IX FILÓSOFOS</text></g>
+          </svg>
+          <h3>Filósofos</h3>
+          <p>De Zenón a Marco Aurelio: quiénes fueron, qué escribieron y qué idea dejaron.</p>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="index-card card dim" href="valores.html" data-reveal data-cursor="→ LÁMINA 03">
+          <span class="label">Lámina 03</span>
+          <svg class="ink-svg idx-icon" viewBox="0 0 120 128" data-draw aria-hidden="true">
+            <g data-layer="c"><line class="s s-faint" x1="8" y1="58" x2="112" y2="58"/><line class="s s-faint" x1="60" y1="4" x2="60" y2="104"/></g>
+            <g transform="translate(60 58)" data-layer="o">
+              <g class="spin-on-hover">
+                <path class="s s-2" data-gear="12 34 44"/>
+                <circle class="s" r="24"/>
+                <circle class="s" r="8"/>
+                <path class="s s-thin" d="M0-8V-24M0 8V24M-8 0H-24M8 0H24M5.7-5.7L17-17M-5.7 5.7L-17 17M5.7 5.7L17 17M-5.7-5.7L-17-17"/>
+              </g>
+            </g>
+            <g data-layer="h"><circle class="f-hatch-cross" cx="60" cy="58" r="8"/></g>
+            <g data-layer="x"><line class="s s-mid" x1="16" y1="114" x2="104" y2="114" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text class="t t-mid" x="60" y="126" text-anchor="middle">IV VIRTUDES</text></g>
+          </svg>
+          <h3>Virtudes</h3>
+          <p>Sabiduría, justicia, coraje y templanza, y las herramientas para practicarlas cada día.</p>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="index-card card dim" href="lecturas.html" data-reveal data-cursor="→ LÁMINA 04">
+          <span class="label">Lámina 04</span>
+          <svg class="ink-svg idx-icon" viewBox="0 0 120 128" data-draw aria-hidden="true">
+            <g data-layer="c"><line class="s s-faint" x1="60" y1="16" x2="60" y2="104"/></g>
+            <g data-layer="o">
+              <path class="s s-2" d="M60 40C48 32 30 30 16 34V92C30 88 48 90 60 98C72 90 90 88 104 92V34C90 30 72 32 60 40Z"/>
+              <line class="s" x1="60" y1="40" x2="60" y2="98"/>
+              <path class="s s-thin" d="M23 45C33 43 43 44 52 48M23 53C33 51 43 52 52 56M23 61C33 59 43 60 52 64M23 69C33 67 43 68 52 72M23 77C30 76 36 76 42 78"/>
+              <path class="s s-thin" d="M97 45C87 43 77 44 68 48M97 53C87 51 77 52 68 56M97 61C87 59 77 60 68 64M97 69C87 67 77 68 68 72"/>
+            </g>
+            <g data-layer="h"><path class="f-hatch" d="M16 92v6c14-4 32-2 44 6c12-8 30-10 44-6v-6c-14-4-32-2-44 6c-12-8-30-10-44-6z"/></g>
+            <g data-layer="x"><line class="s s-mid" x1="16" y1="114" x2="104" y2="114" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text class="t t-mid" x="60" y="126" text-anchor="middle">XIV PIEZAS</text></g>
+          </svg>
+          <h3>Lecturas básicas</h3>
+          <p>Los clásicos imprescindibles y las mejores introducciones modernas, con una ruta para empezar.</p>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== El pórtico pintado ===== -->
+    <section class="section wrap stoa-sec" id="stoa-sec">
+      <div class="stoa-grid">
+        <div class="stoa-text">
+          <header class="sec-head">
+            <span class="label" data-type>Fig. 04 — Origen del nombre</span>
+            <h2 data-reveal>El pórtico pintado</h2>
+            <span class="rule" data-reveal="rule"></span>
+          </header>
+          <p data-reveal>Hacia el año 300&nbsp;a.&nbsp;C., <strong>Zenón de Citio</strong> empezó a enseñar en la <em>Stoa Poikile</em>, el «pórtico pintado» del ágora de Atenas: una larga columnata pública decorada con pinturas de batallas.</p>
+          <p data-reveal>Sus seguidores no tomaron el nombre de su maestro, sino del lugar. Fueron <em>los del pórtico</em>: los estoicos. Una filosofía al aire libre, abierta a quien pasara, pensada para practicarse en la calle y no solo en los libros.</p>
+          <p data-reveal>Como una columna, el sistema estoico se ensambla por piezas que se sostienen unas a otras. Desplázate para ver cómo encajan.</p>
+
+          <h3 data-reveal>Las tres partes de la filosofía</h3>
+          <p data-reveal>Los estoicos comparaban la filosofía con un huerto cercado <span class="muted">(Diógenes Laercio VII.40)</span>:</p>
+          <ol class="parts" data-stagger=".12">
+            <li data-reveal><span class="callout-n">1</span><div><strong>Lógica</strong> — el muro que protege el huerto. Aprender a juzgar con rigor y a no dar asentimiento a lo falso.</div></li>
+            <li data-reveal><span class="callout-n">2</span><div><strong>Física</strong> — los árboles. Comprender la naturaleza, el cosmos racional y nuestro lugar en él.</div></li>
+            <li data-reveal><span class="callout-n">3</span><div><strong>Ética</strong> — los frutos. Vivir bien: con virtud, en armonía con la naturaleza y con los demás.</div></li>
+          </ol>
+        </div>
+        <figure class="stoa-fig">
+          <svg id="column" class="ink-svg" viewBox="0 0 440 860" role="img" aria-label="Columna dórica en vista explosionada: sus piezas se ensamblan al desplazarse por la página."></svg>
+          <figcaption class="label">Fig. 05 — Orden dórico · vista explosionada · esc. 1:50</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <p class="big" data-reveal>Primero dite quién quieres ser;<br><em>después, haz lo que tengas que hacer.</em><br><span class="label">Epicteto, Discursos III.23.1</span></p>
+        <nav class="foot-nav" aria-label="Láminas (pie)">
+          <a href="index.html">Portada</a>
+          <a href="bienvenida.html">00 Bienvenida</a>
+          <a href="pasaje.html">01 Pasaje diario</a>
+          <a href="filosofos.html">02 Filósofos</a>
+          <a href="valores.html">03 Virtudes</a>
+          <a href="lecturas.html">04 Lecturas</a>
+        </nav>
+      </div>
+      <div class="titleblock">
+        <div class="tb-cell tb-brand"><span class="label">Proyecto</span><strong>STOA</strong><em>Manual técnico del arte de vivir</em></div>
+        <div class="tb-cell"><span class="label">Lámina</span><strong>Portada</strong></div>
+        <div class="tb-cell"><span class="label">Título</span><strong>Portada</strong></div>
+        <div class="tb-cell"><span class="label">Escala</span><strong>1 : 1</strong></div>
+        <div class="tb-cell"><span class="label">Fecha</span><strong data-today>—</strong></div>
+        <div class="tb-cell"><span class="label">Hora</span><strong data-clock>—</strong></div>
+        <div class="tb-cell"><span class="label">Origen</span><strong>Stoa Poikile · Atenas</strong></div>
+      </div>
+      <p class="foot-note">Los pasajes se ofrecen en versión española a partir de las obras originales (de dominio público), con su referencia de libro y capítulo. Las fechas de los autores antiguos son aproximadas.</p>
+      <div class="foot-credit">
+        <p>Hecho por <strong>Luis García</strong> · @iaconluis</p>
+        <ul class="socials" aria-label="Redes de Luis García">
+          <li><a href="https://x.com/iaconluis" target="_blank" rel="noopener" aria-label="X: @iaconluis" data-cursor="@iaconluis ↗"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@iaconluis" target="_blank" rel="noopener" aria-label="YouTube: @iaconluis" data-cursor="@iaconluis ↗"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@iaconluis" target="_blank" rel="noopener" aria-label="TikTok: @iaconluis" data-cursor="@iaconluis ↗"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/iaconluis_/" target="_blank" rel="noopener" aria-label="Instagram: @iaconluis_" data-cursor="@iaconluis_ ↗"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/sketch.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/data/pasajes.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+/* =========================================================
+   STOA — drawing.css
+   Componentes de plano técnico: cajetín, cotas, llamadas,
+   tramas de grabado, botones, tarjetas
+   ========================================================= */
+
+/* ---------- Tramas de grabado (CSS) ---------- */
+.hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--ink-30) 0 1px, transparent 1px 6px);
+}
+.hatch-cross {
+  background-image:
+    repeating-linear-gradient(-45deg, var(--ink-30) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, var(--ink-20) 0 1px, transparent 1px 6px);
+}
+.hatch-fine {
+  background-image: repeating-linear-gradient(-45deg, var(--ink-20) 0 1px, transparent 1px 4px);
+}
+.dots {
+  background-image: radial-gradient(var(--ink-30) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+/* ---------- SVG: estilos de trazo ---------- */
+.ink-svg { overflow: visible; }
+.ink-svg .s,
+.ink-svg [data-stroke] { fill: none; stroke: var(--c-ink); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.ink-svg .s-2 { stroke-width: 1.6; }
+.ink-svg .s-3 { stroke-width: 2.4; }
+.ink-svg .s-thin { stroke-width: .6; }
+.ink-svg .s-fine { stroke-width: .4; }
+.ink-svg .s-faint { stroke: var(--ink-30); }
+.ink-svg .s-mid { stroke: var(--ink-60); }
+.ink-svg .dash { stroke-dasharray: 4 5; }
+.ink-svg .dash-dot { stroke-dasharray: 14 4 2 4; }
+.ink-svg .f-paper { fill: var(--c-paper); }
+.ink-svg .f-ink { fill: var(--c-ink); }
+.ink-svg .f-hatch { fill: url(#hatch); }
+.ink-svg .f-hatch-cross { fill: url(#hatch-cross); }
+.ink-svg .f-hatch-dense { fill: url(#hatch-dense); }
+.ink-svg .f-hatch-v { fill: url(#hatch-v); }
+.ink-svg .f-dots { fill: url(#stipple); }
+.ink-svg .t {
+  fill: var(--c-ink);
+  stroke: none;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+.ink-svg .t-mid { fill: var(--ink-60); }
+.ink-svg .t-serif {
+  font-family: var(--serif);
+  letter-spacing: 0;
+}
+.ink-svg .rough { filter: url(#rough); }
+
+/* ---------- Botones técnicos ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border: 1px solid var(--c-ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .45s var(--ease);
+  white-space: nowrap;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s var(--ease);
+  z-index: -1;
+}
+.btn:hover, .btn.is-active { color: var(--c-paper); }
+.btn:hover::before, .btn.is-active::before { transform: scaleX(1); transform-origin: left; }
+.btn .arrow { display: inline-block; transition: transform .5s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn.ghost { border-color: var(--ink-30); }
+.btn.sm { padding: 9px 14px; font-size: 10.5px; }
+.btn[disabled] { opacity: .35; pointer-events: none; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Tarjeta con marcas de corte ---------- */
+.card {
+  position: relative;
+  border: 1px solid var(--ink-20);
+  padding: clamp(20px, 2.4vw, 32px);
+  background: rgb(var(--paper) / .72);
+  transition: border-color .4s var(--ease), background-color .4s var(--ease);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  --m: var(--ink-60);
+  background:
+    linear-gradient(var(--m), var(--m)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--m), var(--m)) top right / 12px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) top right / 1px 12px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom left / 12px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom left / 1px 12px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom right / 1px 12px no-repeat;
+  transition: inset .5s var(--ease);
+}
+.card:hover { border-color: var(--ink-45); }
+.card:hover::before { inset: -11px; }
+
+/* ---------- Cotas reactivas (inyectadas por JS) ---------- */
+.dim { position: relative; }
+.dim-x, .dim-y {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s var(--ease), transform .6s var(--ease);
+  z-index: 3;
+}
+.dim-x {
+  left: 0; right: 0;
+  top: -26px;
+  height: 12px;
+  transform: scaleX(.2);
+}
+.dim-x::before {
+  /* línea de cota con remates */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 6px;
+  height: 1px;
+  background: var(--c-ink);
+}
+.dim-x::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 1px solid var(--c-ink);
+  border-right: 1px solid var(--c-ink);
+}
+.dim-x b, .dim-y b {
+  position: absolute;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.dim-x b { left: 50%; top: -1px; transform: translateX(-50%); }
+.dim-y {
+  top: 0; bottom: 0;
+  right: -26px;
+  width: 12px;
+  transform: scaleY(.2);
+}
+.dim-y::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 6px;
+  width: 1px;
+  background: var(--c-ink);
+}
+.dim-y::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid var(--c-ink);
+  border-bottom: 1px solid var(--c-ink);
+}
+.dim-y b { top: 50%; left: 6px; transform: translate(-50%, -50%) rotate(-90deg); }
+.dim:hover > .dim-x,
+.dim:focus-within > .dim-x { opacity: 1; transform: scaleX(1); }
+.dim:hover > .dim-y,
+.dim:focus-within > .dim-y { opacity: 1; transform: scaleY(1); }
+@media (hover: none) { .dim-x, .dim-y { display: none; } }
+
+/* ---------- Llamadas numeradas ---------- */
+.callout-n {
+  display: inline-grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1;
+  flex: none;
+}
+
+/* ---------- Ficha técnica (tabla de especificaciones) ---------- */
+.spec {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  border-top: 1px solid var(--ink-20);
+}
+.spec dt, .spec dd {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ink-12);
+}
+.spec dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  padding-right: 24px;
+  padding-top: 12px;
+}
+.spec dd { font-size: .98em; }
+
+/* ---------- Cajetín (title block) ---------- */
+.titleblock {
+  display: grid;
+  grid-template-columns: 2.2fr repeat(3, 1fr) 1.4fr 1fr 1.8fr;
+  border: 1px solid var(--c-ink);
+  background: rgb(var(--paper) / .8);
+}
+.tb-cell {
+  padding: 10px 14px 12px;
+  border-right: 1px solid var(--ink-30);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.tb-cell:last-child { border-right: 0; }
+.tb-cell .label { font-size: 9.5px; }
+.tb-cell strong {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.tb-brand strong { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: .3em; line-height: 1; }
+.tb-brand em { font-size: 14px; color: var(--ink-60); }
+@media (max-width: 1100px) {
+  .titleblock { grid-template-columns: repeat(3, 1fr); }
+  .tb-brand { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--ink-30); }
+  .tb-cell { border-bottom: 1px solid var(--ink-30); }
+}
+@media (max-width: 520px) {
+  .titleblock { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Capitular grabada ---------- */
+.dropcap {
+  float: left;
+  display: grid;
+  place-items: center;
+  width: 1.08em;
+  height: 1.08em;
+  margin: .08em .16em 0 0;
+  border: 1px solid var(--c-ink);
+  font-size: 2.3em;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--c-paper);
+  -webkit-text-stroke: 2px var(--c-ink);
+  paint-order: stroke fill;
+  background-image:
+    repeating-linear-gradient(-45deg, var(--ink-30) 0 1px, transparent 1px 5px);
+  position: relative;
+}
+.dropcap::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--ink-45);
+}
+
+/* ---------- Pastillas / chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--ink-30);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  background: var(--c-paper);
+  transition: border-color .3s, background-color .3s, color .3s;
+}
+.chip:hover { border-color: var(--c-ink); }
+
+/* ---------- Tooltip técnico ---------- */
+.tip {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 80;
+  pointer-events: none;
+  padding: 8px 10px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .2s;
+  white-space: nowrap;
+}
+.tip.is-on { opacity: 1; }
+
+/* ---------- Encabezado de página (hero de sección) ---------- */
+.page-hero {
+  padding-top: clamp(24px, 4vw, 64px);
+  padding-bottom: clamp(48px, 7vw, 110px);
+}
+.page-hero .label { display: block; margin-bottom: 22px; }
+.page-hero h1 { max-width: 12em; }
+.page-hero .lead { margin-top: 28px; color: var(--ink-80); }
+.page-hero .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-20);
+}
+
+/* ---------- Cursor de dibujante ---------- */
+.cursor { position: fixed; inset: 0; pointer-events: none; z-index: 120; display: none; }
+.has-cursor .cursor { display: block; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor textarea, .has-cursor input { cursor: text !important; }
+
+.cursor-h, .cursor-v {
+  position: absolute;
+  left: 0; top: 0;
+  opacity: .5;
+  transition: opacity .3s;
+}
+.cursor-h {
+  width: 100vw; height: 1px;
+  background: repeating-linear-gradient(90deg, var(--ink-30) 0 4px, transparent 4px 9px);
+}
+.cursor-v {
+  width: 1px; height: 100vh;
+  background: repeating-linear-gradient(180deg, var(--ink-30) 0 4px, transparent 4px 9px);
+}
+.cursor-ring {
+  position: absolute;
+  left: -18px; top: -18px;
+  width: 36px; height: 36px;
+  border: 1px solid var(--c-ink);
+  border-radius: 50%;
+  transition: width .45s var(--ease-out), height .45s var(--ease-out), left .45s var(--ease-out), top .45s var(--ease-out), background-color .3s, border-color .3s;
+}
+.cursor-ring::before, .cursor-ring::after {
+  content: "";
+  position: absolute;
+  background: var(--c-ink);
+  transition: opacity .3s;
+}
+.cursor-ring::before { left: 50%; top: -6px; bottom: -6px; width: 1px; }
+.cursor-ring::after { top: 50%; left: -6px; right: -6px; height: 1px; }
+.cursor-dot {
+  position: absolute;
+  left: -2px; top: -2px;
+  width: 4px; height: 4px;
+  background: var(--c-ink);
+  border-radius: 50%;
+}
+.cursor-label {
+  position: absolute;
+  left: 16px; top: 16px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  color: var(--ink-80);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cursor.is-hover .cursor-ring {
+  width: 64px; height: 64px; left: -32px; top: -32px;
+  border-style: dashed;
+}
+.cursor.is-hover .cursor-ring::before,
+.cursor.is-hover .cursor-ring::after { opacity: 0; }
+.cursor.is-hover .cursor-h, .cursor.is-hover .cursor-v { opacity: .2; }
+.cursor.is-down .cursor-ring { width: 20px; height: 20px; left: -10px; top: -10px; }
+.cursor.is-hidden { opacity: 0; }
+
+/* ---------- Superposición de transición (fallback) ---------- */
+.sheet-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  background: var(--c-paper);
+  border-left: 1px solid var(--c-ink);
+  transform: translateX(101%);
+}
+.sheet-wipe::after {
+  content: "NUEVA LÁMINA";
+  position: absolute;
+  left: 24px; top: 50%;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--ink-60);
+}
