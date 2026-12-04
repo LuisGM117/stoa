@@ -1,5 +1,7 @@
 # STOA — Manual técnico del arte de vivir
 
+**🌐 Ver en vivo: [stoa.luisgm7-ai.workers.dev](https://stoa.luisgm7-ai.workers.dev)**
+
 > *«Primero dite quién quieres ser; después, haz lo que tengas que hacer.»*
 > — Epicteto, *Discursos* III.23.1
 
@@ -187,7 +189,11 @@ npx serve .
 
 Después abre <http://localhost:8000> (o la URL que indique `serve`).
 
-Para publicarlo vale cualquier hosting estático (GitHub Pages, Netlify, Vercel, Cloudflare Pages…). Basta con subir la carpeta tal cual.
+### Publicación
+
+El sitio está publicado en **Cloudflare** (plan gratuito), conectado a este repositorio: **cada `git push` a `main` lo vuelve a desplegar solo**, sin build. Cloudflare sirve las páginas con URLs limpias (`/pasaje` en lugar de `/pasaje.html`).
+
+Al ser estático, también funcionaría en cualquier otro hosting (GitHub Pages, Netlify, Vercel…) subiendo la carpeta tal cual.
 
 ---
 
