@@ -38,6 +38,15 @@
   color-scheme: dark;
 }
 
+/* Sin elección guardada, se sigue el modo del sistema (iPhone, Android, macOS…) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: 14 14 13;
+    --ink: 234 231 223;
+    color-scheme: dark;
+  }
+}
+
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

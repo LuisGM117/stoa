@@ -36,15 +36,36 @@
     return 'rgba(' + v + ',' + (a == null ? 1 : a) + ')';
   };
 
-  /* ---------- Tema claro / oscuro ---------- */
-  function setTheme(t) {
+  /* ---------- Tema claro / oscuro ----------
+     Sin elección guardada se sigue el modo del sistema; al pulsar el botón,
+     la elección se guarda y manda sobre el sistema. */
+  var darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function savedTheme() {
+    try { var t = localStorage.getItem('stoa-theme'); return t === 'light' || t === 'dark' ? t : null; }
+    catch (e) { return null; }
+  }
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return darkMQ && darkMQ.matches ? 'dark' : 'light';
+  }
+  function applyTheme(t) {
     root.setAttribute('data-theme', t);
-    try { localStorage.setItem('stoa-theme', t); } catch (e) { /* sin almacenamiento */ }
     document.dispatchEvent(new CustomEvent('stoa:theme', { detail: t }));
+  }
+  function setTheme(t) {
+    try { localStorage.setItem('stoa-theme', t); } catch (e) { /* sin almacenamiento */ }
+    applyTheme(t);
+  }
+  if (!root.getAttribute('data-theme')) applyTheme(currentTheme());
+  if (darkMQ) {
+    var onSystem = function (e) { if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light'); };
+    if (darkMQ.addEventListener) darkMQ.addEventListener('change', onSystem);
+    else if (darkMQ.addListener) darkMQ.addListener(onSystem);
   }
   document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') === 'dark';
+      var dark = currentTheme() === 'dark';
       var apply = function () { setTheme(dark ? 'light' : 'dark'); };
       if (document.startViewTransition && !S.reduced) document.startViewTransition(apply);
       else apply();
