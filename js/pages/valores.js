@@ -1,7 +1,7 @@
 /* =========================================================
    STOA — valores.js
-   Mecanismo de engranajes de las virtudes, ejercicio de la
-   dicotomía del control y fichas de principios
+   Mecanismo de engranajes de las virtudes y ejercicio de la
+   dicotomía del control
    ========================================================= */
 (function () {
   'use strict';
@@ -270,94 +270,5 @@
 
     $('control-reset').addEventListener('click', reset);
     reset();
-  })();
-
-  /* ---------------- Principios ---------------- */
-  (function () {
-    var wrap = $('principles');
-    function icon(type) {
-      var svg = el('svg', { class: 'ink-svg p-icon', viewBox: '0 0 96 96', 'data-draw': '', 'aria-hidden': 'true' });
-      var c = el('g', { 'data-layer': 'c' }, svg);
-      el('circle', { class: 's s-faint dash', cx: 48, cy: 48, r: 44 }, c);
-      el('line', { class: 's s-faint', x1: 0, y1: 48, x2: 96, y2: 48 }, c);
-      var o = el('g', { 'data-layer': 'o' }, svg);
-      var h = el('g', { 'data-layer': 'h' }, svg);
-      switch (type) {
-        case 'split':
-          el('circle', { class: 's s-2', cx: 48, cy: 48, r: 30 }, o);
-          el('circle', { class: 's anim anim-pulse', cx: 48, cy: 48, r: 14 }, o);
-          el('path', { class: 'f-hatch', d: 'M48 18a30 30 0 0 0 0 60a30 30 0 0 0 0-60zM48 34a14 14 0 0 1 0 28a14 14 0 0 1 0-28z', 'fill-rule': 'evenodd' }, h);
-          el('circle', { class: 'f-hatch-cross', cx: 48, cy: 48, r: 14 }, h);
-          break;
-        case 'loop':
-          var gl = el('g', { class: 'anim anim-spin' }, o);
-          el('path', { class: 's s-2', d: 'M78 48A30 30 0 1 1 69.2 26.8', 'marker-end': 'url(#arrow)' }, gl);
-          el('circle', { class: 's', cx: 48, cy: 48, r: 18 }, o);
-          el('circle', { class: 'f-hatch-dense', cx: 48, cy: 48, r: 18 }, h);
-          break;
-        case 'hourglass':
-          var gh = el('g', { class: 'anim anim-flip' }, o);
-          el('path', { class: 's s-2', d: 'M30 16H66M30 80H66' }, gh);
-          el('path', { class: 's', d: 'M34 16C34 36 46 42 46 48C46 54 34 60 34 80M62 16C62 36 50 42 50 48C50 54 62 60 62 80' }, gh);
-          el('path', { class: 'f-hatch-dense', d: 'M36 80C38 68 46 64 48 58C50 64 58 68 60 80Z' }, gh);
-          break;
-        case 'storm':
-          el('path', { class: 's s-2', d: 'M54 12L38 46H52L42 80L64 40H50Z' }, o);
-          el('path', { class: 's s-thin', d: 'M10 70q6-5 12 0t12 0M62 70q6-5 12 0t12 0M14 80q6-5 12 0t12 0M58 80q6-5 12 0t12 0' }, o);
-          el('circle', { class: 's anim anim-pulse', cx: 48, cy: 46, r: 16 }, o);
-          el('path', { class: 'f-hatch', d: 'M54 12L38 46H52L42 80L64 40H50Z' }, h);
-          break;
-        case 'orbit':
-          el('circle', { class: 's', cx: 48, cy: 48, r: 9 }, o);
-          el('circle', { class: 'f-hatch-dense', cx: 48, cy: 48, r: 9 }, h);
-          var go = el('g', { class: 'anim anim-spin' }, o);
-          el('ellipse', { class: 's', cx: 48, cy: 48, rx: 38, ry: 16, transform: 'rotate(-20 48 48)' }, go);
-          el('circle', { class: 's f-paper', cx: 84, cy: 36, r: 3 }, go);
-          el('path', { class: 's s-thin dash', d: 'M48 4V20M48 76V92' }, o);
-          break;
-        case 'circles':
-          [10, 18, 26, 34, 42].forEach(function (r, k) {
-            el('circle', { class: 's' + (k === 4 ? ' anim anim-pulse' : '') + (k === 0 ? ' s-2' : ''), cx: 48, cy: 48, r: r }, o);
-          });
-          el('circle', { class: 'f-hatch-cross', cx: 48, cy: 48, r: 10 }, h);
-          break;
-        case 'wave':
-          el('path', { class: 's s-2', d: 'M6 60C18 44 26 44 36 60S56 76 66 60S82 44 90 52' }, o);
-          var gs = el('g', { class: 'anim anim-spin' }, o);
-          el('circle', { class: 's', cx: 48, cy: 30, r: 10 }, gs);
-          el('path', { class: 's s-thin', d: 'M48 14V8M48 46V52M32 30H26M64 30H70M36.7 18.7L32.5 14.5M59.3 18.7L63.5 14.5M36.7 41.3L32.5 45.5M59.3 41.3L63.5 45.5' }, gs);
-          el('path', { class: 'f-hatch', d: 'M6 60C18 44 26 44 36 60S56 76 66 60S82 44 90 52V88H6Z' }, h);
-          break;
-        case 'eye':
-          el('path', { class: 's s-2', d: 'M8 48C24 24 72 24 88 48C72 72 24 72 8 48Z' }, o);
-          el('circle', { class: 's', cx: 48, cy: 48, r: 15 }, o);
-          el('circle', { class: 'f-ink', cx: 48, cy: 48, r: 5 }, o);
-          el('circle', { class: 's anim anim-pulse', cx: 48, cy: 48, r: 15 }, o);
-          el('circle', { class: 'f-hatch-dense', cx: 48, cy: 48, r: 15 }, h);
-          break;
-      }
-      return svg;
-    }
-
-    STOA.principios.forEach(function (p, i) {
-      var card = document.createElement('article');
-      card.className = 'principle card dim';
-      card.setAttribute('data-reveal', '');
-      card.style.setProperty('--d', ((i % 2) * 0.1) + 's');
-      card.appendChild(icon(p.icon));
-      var body = document.createElement('div');
-      var term = document.createElement('span');
-      term.className = 'p-term';
-      term.textContent = STOA.pad(i + 1) + ' · ' + p.latin;
-      var h3 = document.createElement('h3'); h3.textContent = p.term;
-      var def = document.createElement('p'); def.textContent = p.def;
-      var pr = document.createElement('p'); pr.className = 'p-practice';
-      var b = document.createElement('b'); b.textContent = 'Práctica';
-      pr.appendChild(b); pr.appendChild(document.createTextNode(p.practice));
-      var ref = document.createElement('p'); ref.className = 'p-ref'; ref.textContent = p.ref;
-      [term, h3, def, pr, ref].forEach(function (n) { body.appendChild(n); });
-      card.appendChild(body);
-      wrap.appendChild(card);
-    });
   })();
 })();

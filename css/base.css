@@ -175,15 +175,20 @@ section { position: relative; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
 
+@media (max-width: 1180px) {
+  .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 980px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .grid-2 { grid-template-columns: 1fr; }
+  .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .grid-4 { grid-template-columns: 1fr; }
+  .grid-4, .grid-5 { grid-template-columns: 1fr; }
 }
 
 /* ---------- Lienzo de retícula de fondo ---------- */
@@ -364,10 +369,14 @@ html:not(.js) body {
 .nav.is-open .menu-toggle span:nth-child(2) { opacity: 0; }
 .nav.is-open .menu-toggle span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+/* Seis láminas en la barra: se quitan primero las coordenadas y luego los números */
+@media (max-width: 1360px) {
   .coords { display: none; }
 }
-@media (max-width: 760px) {
+@media (max-width: 1180px) and (min-width: 901px) {
+  .nav-links a .n { display: none; }
+}
+@media (max-width: 900px) {
   .menu-toggle { display: block; }
   /* El menú sale del flujo (fixed): las herramientas se empujan a la derecha aquí */
   .nav-tools { margin-left: auto; }

@@ -1,7 +1,7 @@
 /* =========================================================
    STOA — valores.js
-   Las cuatro virtudes cardinales, principios y el ejercicio
-   de la dicotomía del control
+   Las cuatro virtudes cardinales y el ejercicio de la
+   dicotomía del control (los principios están en herramientas.js)
    ========================================================= */
 (function () {
   'use strict';
@@ -56,56 +56,5 @@
     { t: 'Mi salud', mine: false, why: 'Puedo cuidarla, pero el cuerpo, dice Epicteto, no depende de nosotros.' },
     { t: 'Mis valores', mine: true, why: 'Elegir qué considero bueno es mi tarea propia.' },
     { t: 'El resultado final', mine: false, why: 'El arquero controla el tiro, no el viento.' }
-  ];
-
-  STOA.principios = [
-    {
-      id: 'dicotomia', term: 'Dicotomía del control', latin: 'τὰ ἐφ’ ἡμῖν', icon: 'split',
-      def: 'Distinguir lo que depende de nosotros (juicios, intenciones, acciones) de lo que no (cuerpo, bienes, reputación, resultados). La serenidad nace de poner el esfuerzo en lo primero y aceptar lo segundo.',
-      practice: 'Ante cada preocupación, pregunta: ¿depende de mí? Si sí, actúa. Si no, suéltala.',
-      ref: 'Epicteto, Enquiridión 1'
-    },
-    {
-      id: 'amorfati', term: 'Amor al destino', latin: 'amor fati', icon: 'loop',
-      def: 'No solo aceptar lo que sucede, sino quererlo como el material con el que practicar la virtud. La fórmula latina es de Nietzsche; la idea, plenamente estoica.',
-      practice: 'Ante un imprevisto, di: «esto es exactamente lo que necesito para ejercitarme».',
-      ref: 'Epicteto, Enquiridión 8; Marco Aurelio IV.23'
-    },
-    {
-      id: 'memento', term: 'Recuerda que morirás', latin: 'memento mori', icon: 'hourglass',
-      def: 'Tener presente la muerte no para entristecerse, sino para dar valor y urgencia a cada día, y para no aplazar lo importante.',
-      practice: 'Al acostarte, piensa: «quizá no despierte». Al despertar: «quizá no vuelva a dormir».',
-      ref: 'Séneca, Cartas XII y XLIX; Marco Aurelio IV.17'
-    },
-    {
-      id: 'premeditatio', term: 'Previsión de los males', latin: 'praemeditatio malorum', icon: 'storm',
-      def: 'Imaginar de antemano los contratiempos posibles para que no nos tomen por sorpresa y para recordar que, si llegan, podremos soportarlos.',
-      practice: 'Por la mañana, repasa qué puede salir mal hoy y cómo responderías con virtud.',
-      ref: 'Séneca, Cartas XCI; Marco Aurelio II.1'
-    },
-    {
-      id: 'vista', term: 'La mirada desde lo alto', latin: 'ἄνωθεν', icon: 'orbit',
-      def: 'Ampliar la perspectiva hasta ver la propia vida como un punto en la inmensidad del tiempo y del espacio. Los problemas recuperan su tamaño real.',
-      practice: 'Imagina que te elevas sobre tu casa, tu ciudad, el planeta. Mira desde allí tu preocupación.',
-      ref: 'Marco Aurelio, Meditaciones IX.30'
-    },
-    {
-      id: 'oikeiosis', term: 'Apropiación', latin: 'οἰκείωσις', icon: 'circles',
-      def: 'Nuestro afecto natural empieza por uno mismo y se extiende en círculos: familia, ciudad, humanidad. El ejercicio consiste en acercar los círculos exteriores hacia el centro.',
-      practice: 'Trata hoy a un desconocido como tratarías a alguien de tu familia.',
-      ref: 'Hierocles, Elementos de ética (en Estobeo)'
-    },
-    {
-      id: 'naturaleza', term: 'Vivir según la naturaleza', latin: 'ὁμολογουμένως τῇ φύσει', icon: 'wave',
-      def: 'El fin de la vida para Zenón: vivir en acuerdo con la naturaleza del cosmos y con nuestra propia naturaleza, que es racional y social.',
-      practice: 'Pregúntate: ¿esto que hago es propio de un ser racional y social?',
-      ref: 'Diógenes Laercio VII.87'
-    },
-    {
-      id: 'prosoche', term: 'Atención', latin: 'προσοχή', icon: 'eye',
-      def: 'Vigilancia constante sobre los propios juicios e impulsos. Es la actitud de fondo del estoico: estar despierto ante lo que pasa por la mente.',
-      practice: 'Pon tres alarmas hoy. Cuando suenen, anota qué estabas juzgando en ese momento.',
-      ref: 'Epicteto, Discursos IV.12'
-    }
   ];
 })();

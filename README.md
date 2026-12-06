@@ -7,7 +7,7 @@
 
 **STOA** es un sitio web para aprender estoicismo desde cero. Lo presenta como un **plano técnico**: cada sección es una *lámina* dibujada a plumilla, con retícula de papel milimetrado, cotas, cajetín y trazos que se dibujan solos mientras lees.
 
-El estoicismo nació en Atenas hacia el 300 a. C., cuando Zenón de Citio empezó a enseñar bajo la *Stoa Poikile*, el «pórtico pintado» del ágora. De ese pórtico viene el nombre de la escuela, y también el de este proyecto. STOA quiere que esas ideas se puedan leer, explorar y practicar cada día: un pasaje diario, los filósofos que construyeron la escuela, las cuatro virtudes y una biblioteca básica para seguir aprendiendo.
+El estoicismo nació en Atenas hacia el 300 a. C., cuando Zenón de Citio empezó a enseñar bajo la *Stoa Poikile*, el «pórtico pintado» del ágora. De ese pórtico viene el nombre de la escuela, y también el de este proyecto. STOA quiere que esas ideas se puedan leer, explorar y practicar cada día: un pasaje diario, los filósofos que construyeron la escuela, las cuatro virtudes, una caja de herramientas para practicarlas y una biblioteca básica para seguir aprendiendo.
 
 No hace falta saber nada de filosofía. Basta con curiosidad y unos minutos al día.
 
@@ -28,7 +28,7 @@ No hace falta saber nada de filosofía. Basta con curiosidad y unos minutos al d
 
 ## Las láminas
 
-El sitio tiene una portada y cinco láminas numeradas, de la `00` a la `04`.
+El sitio tiene una portada y seis láminas numeradas, de la `00` a la `05`.
 
 ### Portada · `index.html`
 
@@ -37,7 +37,7 @@ La puerta de entrada al manual.
 - **Esfera armilar 3D** dibujada como plano técnico. Gira despacio y se puede arrastrar. Representa el cosmos ordenado por el *lógos*.
 - **Pasaje de hoy**: el texto estoico que toca según la fecha, con un enlace para leerlo y practicarlo.
 - **Marquesina** con las cuatro virtudes en griego: ΣΟΦΙΑ, ΔΙΚΑΙΟΣΥΝΗ, ΑΝΔΡΕΙΑ y ΣΩΦΡΟΣΥΝΗ.
-- **Índice de láminas**: cuatro tarjetas con iconos técnicos animados.
+- **Índice de láminas**: cinco tarjetas con iconos técnicos animados.
 - **El pórtico pintado**: el origen del nombre «estoico» y las tres partes de la filosofía según el símil del huerto (lógica, física y ética). Lo acompaña una **columna dórica en vista explosionada** cuyas piezas se ensamblan al hacer scroll.
 
 ### Lámina 00 · Bienvenida · `bienvenida.html`
@@ -83,9 +83,18 @@ Las cuatro virtudes cardinales.
 
 - **Mecanismo de cuatro engranajes**, uno por virtud: sabiduría (*sophía*), justicia (*dikaiosýne*), coraje (*andreía*) y templanza (*sophrosýne*). Al pulsar un engranaje se abre su ficha: definición, partes, vicio opuesto, práctica diaria y una cita.
 - **¿Depende de mí?**: un ejercicio interactivo sobre la *dicotomía del control* de Epicteto.
-- **Herramientas del oficio**: principios y prácticas estoicas para el día a día.
+- **Siguiente lámina**: enlace a las herramientas del oficio, donde se practican.
 
-### Lámina 04 · Lecturas · `lecturas.html`
+### Lámina 04 · Herramientas del oficio · `herramientas.html`
+
+Ocho prácticas estoicas convertidas en instrumentos de taller y guardadas en una caja de bandejas.
+
+- **Caja de bandejas articuladas** en perspectiva caballera. Al hacer scroll se sueltan los cierres y se despliegan sus cuatro bandejas: **Juicio** (tamiz y lupa), **Tiempo** (reloj de arena y barómetro), **Perspectiva** (astrolabio y compás) y **Forja** (yunque y plomada). En el fondo está el *Enquiridión*, «lo que se tiene a mano». En móvil la caja se abre sola, y con `prefers-reduced-motion` aparece ya abierta.
+- **Ficha técnica** de cada herramienta: despiece con piezas numeradas, principio, término griego o latino, modo de empleo, por qué esa herramienta, cuándo usarla y fuente antigua. Cada herramienta tiene su microanimación: el tamiz criba, la aguja del barómetro oscila, el compás traza su círculo, la plomada se balancea…
+- **Lista de piezas** navegable con el teclado y **herramienta del día**, que cambia según la fecha.
+- **Jornada del artesano**: qué herramientas usar al amanecer, durante el día y al anochecer.
+
+### Lámina 05 · Lecturas · `lecturas.html`
 
 Una «lista de piezas» con los libros para seguir aprendiendo.
 
@@ -138,7 +147,8 @@ stoa/
 ├── pasaje.html           Lámina 01 · Pasaje diario
 ├── filosofos.html        Lámina 02 · Filósofos
 ├── valores.html          Lámina 03 · Virtudes
-├── lecturas.html         Lámina 04 · Lecturas
+├── herramientas.html     Lámina 04 · Herramientas del oficio
+├── lecturas.html         Lámina 05 · Lecturas
 │
 ├── css/
 │   ├── base.css          Variables, temas, tipografía, layout, navegación y pie
@@ -157,7 +167,8 @@ stoa/
     ├── data/             Contenido (fácil de editar)
     │   ├── pasajes.js    365 pasajes con referencia y ejercicio
     │   ├── filosofos.js  Periodos y fichas de los nueve filósofos
-    │   ├── valores.js    Las cuatro virtudes, principios y dicotomía del control
+    │   ├── valores.js    Las cuatro virtudes y dicotomía del control
+    │   ├── herramientas.js Bandejas, momentos del día y las ocho herramientas
     │   └── lecturas.js   Biblioteca de libros
     │
     └── pages/            Lógica e ilustraciones de cada lámina
@@ -165,7 +176,8 @@ stoa/
         ├── bienvenida.js Alzado de la Stoa, un día estoico
         ├── pasaje.js     Pasaje del día, cuaderno, reloj de sol anual
         ├── filosofos.js  Regla del tiempo, retratos, fichas, herederos
-        ├── valores.js    Engranajes, «¿depende de mí?», principios
+        ├── valores.js    Engranajes, «¿depende de mí?»
+        ├── herramientas.js Caja de bandejas, dibujo de herramientas, ficha, jornada
         └── lecturas.js   Libros en perspectiva caballera, filtros, ruta
 ```
 
@@ -214,6 +226,8 @@ Todo el contenido está en `js/data/`, separado de la lógica, así que se puede
 **Filósofos** (`js/data/filosofos.js`): `name`, `born`/`died` (los años a. C. van en negativo), `periodo`, `origin`, `role`, `works`, `idea`, `fact`, `quote`, `ref` y un objeto `face` con los rasgos que usa `bust.js` para dibujar el retrato (pelo, barba, nariz, ojos, edad, vestimenta…).
 
 **Virtudes** (`js/data/valores.js`): `name`, `greek`, `translit`, `def`, `parts`, `vice`, `practice`, `quote`, `ref`.
+
+**Herramientas** (`js/data/herramientas.js`): cada principio tiene `term`, `latin`, `def`, `practice`, `why` y `ref`, más `tool` (el dibujo que usa, de los definidos en `js/pages/herramientas.js`), `toolName`, `tray` (bandeja `A`–`D`, definidas en `STOA.bandejas`) y `when` (`manana` | `dia` | `noche`, definidos en `STOA.momentos`).
 
 **Lecturas** (`js/data/lecturas.js`): `title`, `subtitle`, `author`, `date`, `nivel` (`inicial` | `intermedio` | `avanzado`), `tipo` (`clasico` | `moderno`), `pages`, `why`, `start`.
 

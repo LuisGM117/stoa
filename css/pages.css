@@ -165,36 +165,50 @@
 .passage-sheet { padding-bottom: clamp(40px, 6vw, 80px); }
 .ps-grid {
   display: grid;
-  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 88px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 4.5vw, 64px);
   border-top: 1px solid var(--c-ink);
-  padding-top: clamp(28px, 4vw, 48px);
 }
-.ps-meta { position: sticky; top: calc(var(--nav-h) + var(--frame) + 24px); }
-.ps-meta .spec dd { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; padding-top: 11px; }
+/* Ficha del pasaje como cajetín horizontal: el pasaje queda libre a todo el ancho */
+.ps-meta .spec {
+  grid-template-columns: none;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, auto);
+  justify-content: space-between;
+  border-top: 0;
+  border-bottom: 1px solid var(--ink-20);
+}
+.ps-meta .spec dt { border-bottom: 0; padding: 12px 24px 0 0; }
+.ps-meta .spec dd { border-bottom: 0; padding: 4px 24px 12px 0; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; }
+.ps-main { max-width: 1240px; }
 .ps-quote {
-  font-size: clamp(30px, 3.9vw, 60px);
-  line-height: 1.18;
+  font-size: clamp(34px, 4.9vw, 82px);
+  line-height: 1.14;
   font-weight: 300;
-  min-height: 4.8em;
+  min-height: 4.4em;
+  text-wrap: pretty;
 }
 /* Pasajes largos (más de 220 caracteres): un punto menos para que quepan en pantalla */
-.ps-quote.is-long { font-size: clamp(26px, 2.9vw, 44px); }
+.ps-quote.is-long { font-size: clamp(28px, 3.6vw, 60px); }
 .ps-cite {
-  margin-top: 28px;
+  margin-top: 36px;
   font-style: italic;
-  font-size: clamp(20px, 1.6vw, 24px);
+  font-size: clamp(22px, 1.9vw, 30px);
   color: var(--ink-80);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
-.ps-cite::before { content: ""; width: 48px; height: 1px; background: var(--c-ink); }
-.ps-controls { margin-top: 44px; }
+.ps-cite::before { content: ""; width: 64px; height: 1px; background: var(--c-ink); }
+.ps-controls { margin-top: 48px; }
 @media (max-width: 860px) {
-  .ps-grid { grid-template-columns: 1fr; }
-  .ps-meta { position: relative; top: 0; order: 2; }
+  .ps-grid { padding-top: 28px; }
+  .ps-meta { order: 2; }
+  .ps-meta .spec { grid-template-columns: max-content 1fr; grid-template-rows: none; grid-auto-flow: row; border-top: 1px solid var(--ink-20); border-bottom: 0; }
+  .ps-meta .spec dt, .ps-meta .spec dd { border-bottom: 1px solid var(--ink-12); padding: 9px 24px 9px 0; }
+  .ps-meta .spec dt { padding-top: 12px; }
+  .ps-meta .spec dd { padding-top: 11px; }
 }
 
 .ps-lower { padding-top: clamp(40px, 6vw, 80px); }
@@ -311,37 +325,6 @@
 .control-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
 @media (max-width: 900px) {
   .control-grid { grid-template-columns: 1fr; }
-}
-
-/* Principios */
-.principles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.6vw, 36px);
-}
-.principle {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-.principle .p-icon { width: 96px; height: 96px; }
-.principle .p-term { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--ink-60); margin-bottom: 6px; text-transform: none; }
-.principle h3 { margin-bottom: 12px; }
-.principle p { color: var(--ink-80); font-size: .96em; }
-.principle .p-practice { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ink-30); color: var(--c-ink); }
-.principle .p-practice b { font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; margin-right: 8px; }
-.principle .p-ref { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--ink-60); }
-.principle .anim { transform-box: fill-box; transform-origin: center; }
-.principle:hover .anim-spin { animation: spin 6s linear infinite; }
-.principle:hover .anim-flip { animation: hourglass 2.4s var(--ease) infinite; }
-.principle:hover .anim-pulse { animation: pulse-ring 1.6s var(--ease-out) infinite; }
-@keyframes hourglass { 0%, 40% { transform: rotate(0); } 60%, 100% { transform: rotate(180deg); } }
-@media (max-width: 900px) {
-  .principles-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-  .principle { grid-template-columns: 1fr; }
 }
 
 /* =================== FILÓSOFOS =================== */
@@ -886,3 +869,374 @@
 @media (prefers-reduced-motion: reduce) {
   .wh-word .ch, .wh-line, .wh-tag, .wh-dim { transition: none !important; }
 }
+
+/* =================== HERRAMIENTAS =================== */
+@keyframes hourglass { 0%, 40% { transform: rotate(0); } 60%, 100% { transform: rotate(180deg); } }
+
+/* Herramienta del día */
+.today-tool {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink-30);
+  padding-bottom: 2px;
+  transition: border-color .3s;
+}
+.today-tool b { font-weight: 500; }
+.today-tool .arrow { display: inline-block; transition: transform .5s var(--ease); }
+.today-tool:hover { border-color: var(--c-ink); }
+.today-tool:hover .arrow { transform: translateX(4px); }
+
+/* Fig. 01 — La caja: cabecera arriba, figura a todo el ancho y franja de pasos debajo */
+.tb-sec { padding-block: clamp(40px, 6vw, 80px); }
+.tb-sticky {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "head hint" "fig fig" "steps steps";
+  column-gap: 32px;
+}
+.tb-rail { display: contents; }
+.tb-head { grid-area: head; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.tb-head h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.05; }
+.tb-hint { grid-area: hint; align-self: end; padding-bottom: 6px; }
+.tb-fig { grid-area: fig; margin: 10px 0 0; min-height: 0; display: flex; flex-direction: column; }
+.tb-fig svg { width: 100%; height: auto; max-height: calc(100vh - var(--nav-h) - var(--frame) - 260px); }
+.tb-fig figcaption { text-align: center; margin-top: 4px; }
+
+/* Pasos: seis columnas con su línea de avance; la descripción del activo, debajo a todo el ancho */
+.tb-steps {
+  grid-area: steps;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  padding-bottom: 3.4em;
+}
+.tb-steps li {
+  border-top: 2px solid var(--ink-12);
+  padding-top: 10px;
+  opacity: .45;
+  transition: opacity .5s var(--ease), border-color .5s var(--ease);
+}
+.tb-steps li.is-past { opacity: .75; border-top-color: var(--ink-60); }
+.tb-steps li.is-active { opacity: 1; border-top-color: var(--c-ink); }
+.tb-step-go {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.tb-step-n {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  color: var(--ink-60);
+  min-width: 22px;
+}
+.tb-steps li.is-active .tb-step-n { color: var(--c-ink); }
+.tb-steps p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 78ch;
+  color: var(--ink-80);
+  font-size: .95em;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity .45s var(--ease), transform .55s var(--ease-out);
+}
+.tb-steps li.is-active p { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Con espacio y movimiento: la figura queda fija y el scroll abre la caja */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .tb-sec { height: 420vh; padding-block: 0; }
+  .tb-sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--frame));
+    height: calc(100vh - var(--nav-h) - var(--frame));
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+    padding-block: 18px calc(var(--frame) + 14px);
+  }
+  /* La figura llena el alto que dejan cabecera y pasos */
+  .tb-fig svg { flex: 1 1 auto; height: 100%; min-height: 0; max-height: none; }
+}
+@media (max-width: 1100px) {
+  .tb-step-go { font-size: 16px; }
+}
+@media (max-width: 900px) {
+  .tb-sticky { grid-template-columns: 1fr; grid-template-areas: "head" "fig" "steps" "hint"; }
+  .tb-head { display: block; }
+  .tb-head .label { display: block; margin-bottom: 8px; }
+  .tb-fig { margin-inline: calc(var(--gutter) * -1 + 4px); }
+  .tb-hint { padding: 0; margin-top: 18px; }
+  .tb-steps { display: block; padding-bottom: 0; border-top: 1px solid var(--ink-20); }
+  .tb-steps li { border-top: 0; border-bottom: 1px solid var(--ink-12); padding: 10px 0; }
+  .tb-step-go { font-size: 21px; }
+  .tb-steps p {
+    position: static;
+    padding-left: 32px;
+    max-height: 0;
+    overflow: hidden;
+    transform: none;
+    transition: max-height .6s var(--ease), opacity .5s var(--ease), margin-top .6s var(--ease);
+  }
+  .tb-steps li.is-active p { max-height: 12em; margin-top: 6px; }
+}
+
+/* Trazos del dibujo (la caja es grande y se ve reducida) */
+#toolbox .s { stroke-width: 1.4; }
+#toolbox .s-2 { stroke-width: 2.2; }
+#toolbox .s-thin { stroke-width: .9; }
+#toolbox .tool .s { stroke-width: 1.9; }
+#toolbox .tool .s-2 { stroke-width: 2.9; }
+#toolbox .tool .s-thin { stroke-width: 1.2; }
+#toolbox .tb-arm { stroke: var(--c-ink); stroke-width: 7; stroke-linecap: round; }
+#toolbox .tb-arm-core { stroke: var(--c-paper); stroke-width: 4.2; stroke-linecap: round; }
+#toolbox .tb-arms, #toolbox .tb-dim { opacity: 0; transition: opacity .8s var(--ease) 1.2s; }
+#toolbox.is-drawn .tb-arms, #toolbox.is-drawn .tb-dim { opacity: 1; }
+#toolbox .tb-hit { fill: transparent; stroke: none; }
+#toolbox .tb-tool { cursor: pointer; outline: none; }
+#toolbox .tb-tool-in { opacity: 0; transform: translateY(34px); transition: opacity .5s var(--ease), transform 1s var(--ease-out); }
+#toolbox .tb-tray.is-open .tb-tool-in { opacity: 1; transform: none; }
+#toolbox .tb-tool-hover { transition: transform .6s var(--ease-out); }
+#toolbox .tb-tool:hover .tb-tool-hover,
+#toolbox .tb-tool:focus-visible .tb-tool-hover,
+#toolbox .tb-tool.is-active .tb-tool-hover { transform: translateY(-9px); }
+#toolbox .tb-tool:focus-visible .tb-hit { stroke: var(--c-ink); stroke-dasharray: 4 5; }
+#toolbox .tb-badge { opacity: 0; transition: opacity .5s var(--ease) .35s; }
+#toolbox .tb-tray.is-open .tb-badge { opacity: 1; }
+#toolbox .tb-badge-c, #toolbox .tb-badge-t { transition: fill .3s; }
+#toolbox .tb-badge.is-active .tb-badge-c { fill: var(--c-ink); }
+#toolbox .tb-badge.is-active .tb-badge-t { fill: var(--c-paper); font-weight: 600; }
+#toolbox .tb-book { outline: none; }
+#toolbox .tb-base:not(.is-open) .tb-book { pointer-events: none; }
+#toolbox .tb-book .s-2 { transition: stroke-width .3s; }
+#toolbox .tb-book:hover .s-2, #toolbox .tb-book:focus-visible .s-2 { stroke-width: 3.4; }
+
+/* Microanimaciones de cada herramienta: siempre en la ficha, al pasar por encima en el resto */
+.ta { transform-box: fill-box; transform-origin: center; }
+.ta-swing { transform-origin: 50% 0; }
+.ta-strike { transform-origin: 100% 0; }
+.ta-grain { transform-box: fill-box; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-shake { animation: ta-shake 1.8s var(--ease) infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-grain { animation: ta-fall 1.4s linear infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-scan { animation: ta-scan 4s ease-in-out infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-flip { animation: hourglass 3s var(--ease) infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-needle { animation: ta-needle 2.6s ease-in-out infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-spin { animation: spin 16s linear infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-arc { stroke-dasharray: 100; animation: ta-arc 2.8s var(--ease) infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-strike { animation: ta-strike 1.8s var(--ease) infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-sparks { animation: ta-spark 1.8s linear infinite; }
+:is(.tool-big, .tb-tool:hover, .tb-tool:focus-visible, .bench-tool:hover, .bench-tool:focus-visible) .ta-swing { animation: ta-swing 5s ease-in-out infinite; }
+@keyframes ta-shake {
+  0%, 60%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-3px); }
+  20% { transform: translateX(3px); }
+  30% { transform: translateX(-2.5px); }
+  40% { transform: translateX(2.5px); }
+  50% { transform: translateX(-1px); }
+}
+@keyframes ta-fall {
+  0% { transform: translateY(-16px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(4px); opacity: 0; }
+}
+@keyframes ta-scan {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, -3px); }
+  50% { transform: translate(3px, -5px); }
+  75% { transform: translate(5px, 1px); }
+}
+@keyframes ta-needle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(16deg); } }
+@keyframes ta-arc {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  65% { stroke-dashoffset: 0; opacity: 1; }
+  85%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ta-strike {
+  0% { transform: rotate(0); }
+  45% { transform: rotate(-26deg); }
+  58% { transform: rotate(3deg); }
+  64%, 100% { transform: rotate(0); }
+}
+@keyframes ta-spark { 0%, 57% { opacity: 0; } 60% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes ta-swing {
+  0% { transform: rotate(0); }
+  8% { transform: rotate(8deg); }
+  22% { transform: rotate(-6.5deg); }
+  36% { transform: rotate(5deg); }
+  50% { transform: rotate(-3.5deg); }
+  64% { transform: rotate(2deg); }
+  78% { transform: rotate(-1deg); }
+  90%, 100% { transform: rotate(0); }
+}
+
+/* Fig. 02 — Ficha técnica */
+.tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.tool-fig { margin: 0; }
+.tool-fig svg { width: 100%; height: auto; transition: opacity .28s var(--ease); }
+.tool-fig.is-swapping svg { opacity: 0; }
+.tool-fig figcaption { text-align: center; margin-top: 6px; }
+.tool-big .tool .s { stroke-width: .5; }
+.tool-big .tool .s-2 { stroke-width: .8; }
+.tool-big .tool .s-thin { stroke-width: .3; }
+.tool-big .tool .f-hatch { fill: url(#tb-hatch); }
+.tool-big .tool .f-hatch-dense { fill: url(#tb-hatch-dense); }
+.tool-big .tool .f-hatch-cross { fill: url(#tb-hatch-cross); }
+
+.tool-panel { min-height: 560px; }
+.tool-panel .t-name { font-weight: 500; font-size: clamp(36px, 3.6vw, 54px); line-height: 1; margin: 12px 0 8px; }
+.t-term { font-size: 22px; color: var(--ink-80); margin-bottom: 16px; }
+.tool-panel > #t-def { margin-bottom: 20px; }
+.tool-panel .spec dd { font-size: .96em; }
+.tool-panel .spec .t-ref { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; padding-top: 12px; }
+.tool-nav { margin-top: 22px; }
+.tool-panel .swap { transition: opacity .35s var(--ease), transform .5s var(--ease-out); }
+.tool-panel.is-swapping .swap { opacity: 0; transform: translateY(8px); }
+
+/* Lista de piezas (hace de pestañas) */
+.parts { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--c-ink); }
+.parts-head, .part-row {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .7fr);
+  gap: 16px;
+  align-items: baseline;
+}
+.parts-head {
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  border-bottom: 1px solid var(--ink-30);
+}
+.part-row {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ink-12);
+  transition: color .45s var(--ease), background-color .3s;
+}
+.part-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s var(--ease);
+}
+.part-row:hover { background: var(--ink-06); }
+.part-row.is-active { color: var(--c-paper); }
+.part-row.is-active::before { transform: scaleX(1); transform-origin: left; }
+.pr-n, .pr-tray, .pr-when { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.pr-n { font-size: 12px; }
+.pr-tool { font-size: 21px; font-weight: 500; line-height: 1.2; }
+.pr-term { font-style: italic; }
+.pr-latin { opacity: .75; }
+@media (max-width: 900px) {
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool-panel { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .parts-head { display: none; }
+  .part-row { grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: 2px 12px; }
+  .pr-term { grid-column: 2 / -1; }
+  .pr-when { grid-row: 1; grid-column: 3; }
+  .pr-latin, .pr-tray { display: none; }
+}
+@media (max-width: 600px) {
+  .tool-panel .spec { grid-template-columns: 1fr; }
+  .tool-panel .spec dt { padding-bottom: 0; border-bottom: 0; }
+  .tool-panel .spec dd, .tool-panel .spec .t-ref { padding-top: 4px; }
+}
+
+/* Fig. 03 — Jornada del artesano */
+.bench { display: flex; flex-direction: column; gap: 14px; }
+.bench-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bench-head h3 { margin-top: 6px; }
+.bench-sky { width: 72px; height: auto; flex: none; }
+.bench > p { color: var(--ink-80); }
+.bench-tools { display: grid; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--ink-30); }
+.bench-tool {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid transparent;
+  transition: border-color .3s, background-color .3s;
+}
+.bench-tool:hover, .bench-tool:focus-visible { border-color: var(--ink-30); }
+.bench-tool.is-active { border-color: var(--c-ink); background: var(--ink-06); }
+.bench-tool .mini { width: 64px; height: 64px; flex: none; }
+.mini .s { stroke-width: 1.7; }
+.mini .s-2 { stroke-width: 2.4; }
+.mini .s-thin { stroke-width: 1.1; }
+.bt-text { display: flex; flex-direction: column; line-height: 1.2; }
+.bt-n { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-60); }
+.bt-name { font-size: 21px; font-weight: 500; }
+.bt-term { font-style: italic; color: var(--ink-80); font-size: .92em; }
+
+/* Láminas contiguas */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+.pager-card { display: flex; flex-direction: column; gap: 8px; }
+.pager-card strong { font-size: clamp(28px, 2.6vw, 40px); font-weight: 300; line-height: 1; }
+.pager-card.is-next { text-align: right; align-items: flex-end; }
+.pager-card:hover { background: rgb(var(--paper) / .95); }
+@media (max-width: 760px) {
+  .pager { grid-template-columns: 1fr; }
+}
+
+/* Enlace a la lámina de herramientas (desde Virtudes) */
+.next-sheet {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+}
+.next-sheet .next-icon { width: 150px; height: auto; }
+.next-text h3 { margin: 6px 0 10px; }
+.next-text p { color: var(--ink-80); max-width: 46em; }
+.next-sheet .go { font-family: var(--mono); font-size: 22px; transition: transform .5s var(--ease); }
+.next-sheet:hover .go { transform: translateX(6px); }
+.next-sheet:hover { background: rgb(var(--paper) / .95); }
+@media (max-width: 640px) {
+  .next-sheet { grid-template-columns: 1fr; }
+  .next-sheet .go { justify-self: end; }
+}
+
+/* Bandejas del icono de la caja que se levantan al pasar */
+.lift-on-hover { transition: transform 1s var(--ease); }
+:is(.index-card, .next-sheet, .bay):hover .lift-on-hover { transform: translate(-3px, -5px); }
+:is(.index-card, .next-sheet, .bay):hover .lift-on-hover.r { transform: translate(3px, -5px); }

@@ -103,24 +103,25 @@
     svg.setAttribute('data-draw', '');
     svg.setAttribute('data-speed', '1.3');
 
-    var L = 40, R = 1160, GY = 486, SY = 450;           // extremos, suelo, estilóbato
+    var W = 1388, L = 40, R = W - 40, GY = 486, SY = 450;  // ancho, extremos, suelo, estilóbato
     var CT = 196, AB = 170, AR = 130, FR = 86, CO = 70, RF = 34;  // alturas: fuste, ábaco, arquitrabe, friso, cornisa, tejado
-    var STEP = 188, COLS = [130, 318, 506, 694, 882, 1070];
+    var STEP = 188, COLS = [130, 318, 506, 694, 882, 1070, 1258];
     var BAYS = [
       { n: '00', t: 'Bienvenida', sub: 'Estás aquí', href: null, icon: 'hello' },
       { n: '01', t: 'Pasaje diario', sub: '365 pasajes', href: 'pasaje.html', icon: 'sundial' },
       { n: '02', t: 'Filósofos', sub: 'IX maestros', href: 'filosofos.html', icon: 'phi' },
       { n: '03', t: 'Virtudes', sub: 'IV cardinales', href: 'valores.html', icon: 'gear' },
-      { n: '04', t: 'Lecturas', sub: 'XIV obras', href: 'lecturas.html', icon: 'book' }
+      { n: '04', t: 'Herramientas', sub: 'VIII piezas', href: 'herramientas.html', icon: 'toolbox' },
+      { n: '05', t: 'Lecturas', sub: 'XIV obras', href: 'lecturas.html', icon: 'book' }
     ];
 
     // Construcción: suelo prolongado, ejes de columna y líneas de nivel
     var gC = el('g', { 'data-layer': 'c' }, svg);
-    el('line', { class: 's s-faint', x1: 0, y1: GY, x2: 1200, y2: GY }, gC);
+    el('line', { class: 's s-faint', x1: 0, y1: GY, x2: W, y2: GY }, gC);
     var axes = '';
     COLS.forEach(function (x) { axes += 'M' + x + ' ' + (FR - 20) + 'V' + (GY + 14); });
     el('path', { class: 's s-faint dash-dot', d: axes }, gC);
-    el('path', { class: 's s-faint dash', d: 'M0 ' + SY + 'H' + L + 'M' + R + ' ' + SY + 'H1200M0 ' + AR + 'H' + L + 'M' + R + ' ' + AR + 'H1200' }, gC);
+    el('path', { class: 's s-faint dash', d: 'M0 ' + SY + 'H' + L + 'M' + R + ' ' + SY + 'H' + W + 'M0 ' + AR + 'H' + L + 'M' + R + ' ' + AR + 'H' + W }, gC);
 
     // Muro del fondo (interior en sombra) y gradas
     var gO = el('g', { 'data-layer': 'o' }, svg);
@@ -218,9 +219,9 @@
     var gX = el('g', { 'data-layer': 'x' }, svg);
     var cy = 14;
     el('path', { class: 's s-mid', d: 'M' + L + ' ' + (cy - 6) + 'V' + (cy + 12) + 'M' + R + ' ' + (cy - 6) + 'V' + (cy + 12) }, gX);
-    el('line', { class: 's s-mid', x1: L, y1: cy + 3, x2: 445, y2: cy + 3, 'marker-start': 'url(#arrow)' }, gX);
-    el('line', { class: 's s-mid', x1: 755, y1: cy + 3, x2: R, y2: cy + 3, 'marker-end': 'url(#arrow)' }, gX);
-    el('text', { class: 't', x: 600, y: cy + 7, 'text-anchor': 'middle' }, gX).textContent = 'STOA POIKILE · ALZADO · ESC. 1:200';
+    el('line', { class: 's s-mid', x1: L, y1: cy + 3, x2: W / 2 - 155, y2: cy + 3, 'marker-start': 'url(#arrow)' }, gX);
+    el('line', { class: 's s-mid', x1: W / 2 + 155, y1: cy + 3, x2: R, y2: cy + 3, 'marker-end': 'url(#arrow)' }, gX);
+    el('text', { class: 't', x: W / 2, y: cy + 7, 'text-anchor': 'middle' }, gX).textContent = 'STOA POIKILE · ALZADO · ESC. 1:200';
     var dimY = GY + 90;
     el('line', { class: 's s-mid', x1: COLS[0], y1: dimY, x2: COLS[1], y2: dimY, 'marker-start': 'url(#arrow)', 'marker-end': 'url(#arrow)' }, gX);
     el('text', { class: 't t-mid', x: COLS[1] + 12, y: dimY + 4 }, gX).textContent = 'INTERCOLUMNIO = UNA LÁMINA';
@@ -260,6 +261,26 @@
         ln += 'M' + (cx + 36) + ' ' + y + 'C' + (cx + 26) + ' ' + (y - 2) + ' ' + (cx + 16) + ' ' + (y - 1) + ' ' + (cx + 8) + ' ' + (y + 3);
       }
       el('path', { class: 's s-thin', d: ln }, g);
+    } else if (kind === 'toolbox') {
+      // Caja de bandejas en caballera con las dos bandejas desplegadas
+      var tb = el('g', { transform: 'translate(' + (cx - 59) + ' ' + (cy - 56) + ') scale(.93)' }, g);
+      el('path', { class: 's f-paper', d: 'M86 66L102 56V90L86 100Z' }, tb);
+      el('path', { class: 'f-hatch', d: 'M86 66L102 56V90L86 100Z' }, tb);
+      el('path', { class: 's f-paper', d: 'M34 66L50 56H102L86 66Z' }, tb);
+      el('rect', { class: 's s-2 f-paper', x: 34, y: 66, width: 52, height: 34 }, tb);
+      el('rect', { class: 's s-thin', x: 46, y: 77, width: 28, height: 11 }, tb);
+      var tl = el('g', { class: 'lift-on-hover' }, tb);
+      el('path', { class: 's s-2', d: 'M26.2 27.8L32 21' }, tl);
+      el('circle', { class: 's f-paper', cx: 22, cy: 32, r: 6 }, tl);
+      el('path', { class: 's f-paper', d: 'M40 46L56 36V48L40 58Z' }, tl);
+      el('path', { class: 's f-paper', d: 'M8 46L24 36H56L40 46Z' }, tl);
+      el('rect', { class: 's s-2 f-paper', x: 8, y: 46, width: 32, height: 12 }, tl);
+      var tr = el('g', { class: 'lift-on-hover r' }, tb);
+      el('path', { class: 's', d: 'M88 17H98M88 32H98M90 17C90 23 95 23 95 25C95 27 90 27 90 32M96 17C96 23 91 23 91 25C91 27 96 27 96 32' }, tr);
+      el('path', { class: 's f-paper', d: 'M104 40L118 31V43L104 52Z' }, tr);
+      el('path', { class: 's f-paper', d: 'M74 40L88 31H118L104 40Z' }, tr);
+      el('rect', { class: 's s-2 f-paper', x: 74, y: 40, width: 30, height: 12 }, tr);
+      el('path', { class: 's s-2', d: 'M42 70L30 56M50 74L38 58M78 70L84 52M70 74L78 52' }, tb);
     } else if (kind === 'gear') {
       var gg = el('g', { transform: 'translate(' + cx + ' ' + cy + ')' }, g);
       el('path', { class: 's s-2 f-paper bay-spin', d: S.gearPath(12, 30, 40) }, gg);
