@@ -267,10 +267,12 @@
     el('path', { class: 'f-hatch', d: bp.side }, bh);
     el('rect', { class: 's s-2 f-paper', x: -200, y: 150, width: 400, height: 150 }, bo);
     el('rect', { class: 's s-thin', x: -190, y: 160, width: 380, height: 130 }, bo);
-    el('rect', { class: 's f-paper', x: -96, y: 196, width: 192, height: 48 }, bo);
-    el('rect', { class: 's s-thin', x: -90, y: 201, width: 180, height: 38 }, bo);
-    el('text', { class: 't', x: 0, y: 219, 'text-anchor': 'middle', 'font-size': 11 }, lay(gBase, 'x')).textContent = 'STOA · INSTRUMENTA VIRTUTIS';
-    el('text', { class: 't t-mid', x: 0, y: 233, 'text-anchor': 'middle', 'font-size': 8.5 }, lay(gBase, 'x')).textContent = 'Nº 300 a. C. · VIII PIEZAS · IV BANDEJAS';
+    // Placa: ancha para que quepa la segunda línea (~250 de ancho). El x desplazado
+    // compensa el letter-spacing (.14em) que queda tras la última letra.
+    el('rect', { class: 's f-paper', x: -140, y: 196, width: 280, height: 48 }, bo);
+    el('rect', { class: 's s-thin', x: -134, y: 201, width: 268, height: 38 }, bo);
+    el('text', { class: 't', x: 0.77, y: 217.5, 'text-anchor': 'middle', 'font-size': 11 }, lay(gBase, 'x')).textContent = 'STOA · INSTRUMENTA VIRTUTIS';
+    el('text', { class: 't t-mid', x: 0.6, y: 231.5, 'text-anchor': 'middle', 'font-size': 8.5 }, lay(gBase, 'x')).textContent = 'Nº 300 a. C. · VIII PIEZAS · IV BANDEJAS';
     var corners = '';
     [[-200, 150, 1, 1], [200, 150, -1, 1], [-200, 300, 1, -1], [200, 300, -1, -1]].forEach(function (k) {
       corners += 'M' + (k[0] + k[2] * 22) + ' ' + k[1] + 'V' + (k[1] + k[3] * 6) + 'H' + (k[0] + k[2] * 6) + 'V' + (k[1] + k[3] * 22) + 'H' + k[0];
